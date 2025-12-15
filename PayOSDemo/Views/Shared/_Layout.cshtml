@@ -1,0 +1,35 @@
+﻿@{
+    var title = ViewData["Title"] as string ?? "PayOS Demo";
+}
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@title</title>
+    <style>
+        body { font-family: system-ui, Arial, sans-serif; margin: 0; padding: 0; background: #f7f7f9; }
+        header { background: #232e52; color: #fff; padding: 12px 20px; }
+        main { max-width: 800px; margin: 24px auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+        label { display:block; margin: 8px 0 4px; font-weight: 600; }
+        input[type=text], input[type=number] { width: 100%; padding: 10px; border: 1px solid #dcdce0; border-radius: 8px; }
+        button, .btn { display:inline-block; padding: 10px 16px; border-radius: 8px; border: 0; background:#232e52; color:#fff; cursor:pointer; text-decoration:none; }
+        .btn.secondary { background:#e0e7ff; color:#232e52; }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .mt-2{ margin-top:12px; } .mt-3{ margin-top:16px; } .mt-4{ margin-top:24px; }
+        .status-ok { color: #0a7a28; font-weight:700; }
+        .status-pending { color: #b36b00; font-weight:700; }
+        .status-fail { color: #c62828; font-weight:700; }
+        footer { text-align:center; color:#7a7a85; padding:16px 0 32px; }
+    </style>
+</head>
+<body>
+    <header><strong>PayOS Demo</strong></header>
+    <main>
+        @RenderBody()
+    </main>
+    <footer>
+        &copy; @DateTime.Now.Year — PayOS Demo
+    </footer>
+</body>
+</html>

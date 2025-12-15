@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuôi Tôi 🍜</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --accent: #ffe66d;
+            --dark: #2d3436;
+            --light: #f9f9f9;
+            --gradient: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .floating-emoji {
+            position: fixed;
+            font-size: 2rem;
+            animation: float 15s infinite linear;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+            1% { opacity: 0.6; }
+            100% { opacity: 0.6; transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        .header { text-align: center; padding: 40px 20px; position: relative; z-index: 1; }
+        .logo { font-size: 4rem; margin-bottom: 10px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .title { font-size: 3.5rem; font-weight: 700; color: white; text-shadow: 3px 3px 0 var(--primary), 6px 6px 0 rgba(0,0,0,0.1); margin-bottom: 10px; }
+        .subtitle { font-size: 1.3rem; color: rgba(255,255,255,0.9); font-weight: 500; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
+
+        .profile-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        .profile-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 150px; background: var(--gradient); }
+
+        .avatar-container { position: relative; width: 150px; height: 150px; margin: 0 auto 20px; z-index: 1; }
+        .avatar {
+            width: 150px; height: 150px; border-radius: 50%; border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); object-fit: cover;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            display: flex; align-items: center; justify-content: center; font-size: 4rem;
+        }
+        .status-badge { position: absolute; bottom: 5px; right: 5px; background: #00b894; color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; border: 3px solid white; }
+
+        .story-section { background: #f8f9fa; border-radius: 20px; padding: 25px; margin: 20px 0; }
+        .story-title { font-size: 1.3rem; font-weight: 700; color: var(--dark); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .story-content { color: #636e72; line-height: 1.8; font-size: 1rem; }
+        .story-content p { margin-bottom: 10px; }
+        .highlight { background: linear-gradient(180deg, transparent 60%, var(--accent) 60%); padding: 0 5px; font-weight: 600; }
+
+        .donation-section { background: white; border-radius: 30px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); margin-bottom: 30px; }
+        .section-title { font-size: 1.8rem; font-weight: 700; color: var(--dark); text-align: center; margin-bottom: 30px; }
+        .donation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+
+        .donation-card {
+            border-radius: 20px; padding: 25px; text-align: center; cursor: pointer;
+            transition: all 0.3s; border: 3px solid #f0f0f0;
+        }
+        .donation-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .donation-card.selected { border-color: var(--primary); background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%); }
+        .donation-emoji { font-size: 3rem; margin-bottom: 10px; }
+        .donation-amount { font-size: 1.5rem; font-weight: 700; color: var(--dark); }
+        .donation-desc { font-size: 0.9rem; color: #636e72; margin-top: 5px; }
+
+        .donate-btn {
+            width: 100%; padding: 20px; background: var(--gradient); border: none; border-radius: 20px;
+            color: white; font-size: 1.5rem; font-weight: 700; font-family: inherit; cursor: pointer;
+            transition: all 0.3s; box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            position: relative; overflow: hidden;
+        }
+        .donate-btn:not(:disabled) { animation: donatePulse 2s ease-in-out infinite; }
+        .donate-btn::before { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.3); transform: translate(-50%, -50%); transition: width 0.6s, height 0.6s; }
+        .donate-btn:hover::before { width: 300px; height: 300px; }
+        .donate-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255, 107, 107, 0.5); }
+        .donate-btn:disabled { opacity: 0.7; cursor: not-allowed; animation: none; }
+        @keyframes donatePulse {
+            0% { transform: scale(1); box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4); }
+            50% { transform: scale(1.02); box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6), 0 0 0 10px rgba(255, 107, 107, 0.1); }
+            100% { transform: scale(1); box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4); }
+        }
+
+        .recent-donations { background: white; border-radius: 30px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); margin-bottom: 30px; }
+        .donation-list { max-height: 400px; overflow-y: auto; }
+        .donation-item { display: flex; align-items: center; gap: 15px; padding: 15px; border-bottom: 1px solid #f0f0f0; animation: slideIn 0.5s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+        .donation-item:last-child { border-bottom: none; }
+        .donor-avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .donor-info { flex: 1; }
+        .donor-name { font-weight: 600; color: var(--dark); }
+        .donor-message { font-size: 0.9rem; color: #636e72; }
+        .donor-amount { font-weight: 700; color: var(--primary); font-size: 1.1rem; }
+        .donor-time { font-size: 0.8rem; color: #b2bec3; }
+
+        .footer { text-align: center; padding: 40px 20px; color: rgba(255,255,255,0.8); }
+        .footer a { color: var(--accent); text-decoration: none; }
+        .disclaimer { margin-top: 20px; font-size: 0.8rem; opacity: 0.7; }
+
+        .toast { position: fixed; bottom: 30px; right: 30px; background: white; padding: 20px 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 15px; transform: translateX(1000px); transition: transform 0.5s; z-index: 1000; }
+        .toast.show { transform: translateX(0); }
+        .toast-icon { font-size: 2rem; }
+        .toast-message { font-weight: 600; color: var(--dark); }
+
+        .spinner { display: inline-block; width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: white; animation: spin 1s ease-in-out infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .marquee-container { overflow: hidden; background: rgba(255,255,255,0.1); padding: 10px 0; margin-bottom: 20px; }
+        .marquee { display: flex; animation: marquee 20s linear infinite; }
+        .marquee-item { white-space: nowrap; padding: 0 50px; color: white; font-weight: 500; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        @media (max-width: 600px) {
+            .title { font-size: 2.5rem; }
+            .subtitle { font-size: 1rem; }
+            .profile-card, .donation-section, .recent-donations { padding: 25px; border-radius: 20px; }
+            .donation-grid { grid-template-columns: 1fr 1fr; }
+            .donation-card { padding: 15px; }
+            .donation-amount { font-size: 1.2rem; }
+            .donate-btn { font-size: 1.2rem; padding: 15px; }
+            .donation-emoji { display: none; }
+            .toast { left: 20px; right: 20px; bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="floatingEmojisContainer"></div>
+    <div class="marquee-container"><div class="marquee" id="marqueeContent"></div></div>
+
+    <div class="container">
+        <div class="profile-card">
+            <div class="avatar-container">
+                <div class="avatar" id="avatarContent"></div>
+                <span class="status-badge" id="statusBadge"></span>
+            </div>
+            <div class="story-section">
+                <h3 class="story-title" id="storyTitle"></h3>
+                <div class="story-content" id="storyContent"></div>
+            </div>
+        </div>
+
+        <div class="donation-section">
+            <h2 class="section-title" id="donateSectionTitle"></h2>
+            <div class="donation-grid" id="donationGrid"></div>
+            <button class="donate-btn" id="donateBtn"></button>
+        </div>
+
+        <div class="recent-donations">
+            <h2 class="section-title" id="donorsSectionTitle"></h2>
+            <div class="donation-list" id="donationList"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p id="footerAuthor"></p>
+        <p style="margin-top: 10px;" id="footerText"></p>
+        <p class="disclaimer" id="disclaimer"></p>
+    </footer>
+
+    <div class="toast" id="toast">
+        <span class="toast-icon">🎉</span>
+        <span class="toast-message" id="toastMessage">Cảm ơn bạn đã nuôi tôi!</span>
+    </div>
+</body>
+</html>
+
+<script>
+    // ╔════════════════════════════════════════════════════════════════════════════╗
+    // ║                    🎨 CẤU HÌNH CÁ NHÂN HÓA - CHỈNH SỬA Ở ĐÂY!               ║
+    // ╚════════════════════════════════════════════════════════════════════════════╝
+    
+    const CONFIG = {
+        pageTitle: "Nuôi Tôi 🍜",
+        avatar: "/anh.png",
+        statusBadge: "😢",
+        authorName: "Tôi",
+        authorLink: "",
+        
+        storyTitle: "📖 Câu chuyện của tôi",
+        storyContent: `
+            <p>Xin chào, tôi là một <span class="highlight">vibe developer</span> đang loay hoay giữa cuộc sống, code đến 3h sáng, debug đến <span class="highlight">hói đầu</span>, và fix bug đến <span class="highlight">mờ mắt</span>. Nhưng tôi cũng cần được yêu thương! 💔</p>
+            <p>Mỗi đồng bạn donate sẽ giúp tôi:</p>
+            <ul style="margin-top: 10px; margin-left: 20px;">
+                <li>🍜 Ăn phở thay vì mì gói</li>
+                <li>☕ Mua cà phê để thức code</li>
+                <li>💊 Mua thuốc nhỏ mắt (quan trọng!)</li>
+                <li>🎮 Thỉnh thoảng được chơi game</li>
+            </ul>
+        `,
+        
+        marqueeItems: [
+            "🔥 BREAKING: Dev bỏ ăn trưa 7 ngày liên tục để code dự án này!",
+            "🎮 Fun fact: 99% donate sẽ đi vào game",
+            "☕ Đang cần gấp cà phê để fix bug nghiêm trọng (game lag)",
+        ],
+        
+        floatingEmojis: ["🍜", "💰", "🎮", "☕", "🍕", "💻", "🎵", "🌙", "⭐"],
+        
+        // 💰 CÁC MỨC DONATE - Giờ dùng PayOS thay vì MoMo
+        donationOptions: [
+            { amount: 10000, emoji: "🍵", description: "1 ly trà đá" },
+            { amount: 35000, emoji: "🍜", description: "1 tô phở" },
+            { amount: 50000, emoji: "☕", description: "Cà phê", isDefault: true },
+            { amount: 100000, emoji: "🍕", description: "Pizza party" },
+            { amount: 200000, emoji: "🎮", description: "1 game mới" },
+            { amount: 500000, emoji: "💎", description: "VIP Supporter" }
+        ],
+        
+        recentDonations: [],
+        
+        footerText: "Nếu bạn thấy vui, hãy share cho bạn bè cùng cười! 😂",
+        disclaimer: `⚠️ Đây là trang web parody/troll.<br>Mọi donate đều được sử dụng để mua phở và cà phê (thật sự) 🍜 ☕`,
+        
+        sectionTitleDonate: "💝 Nuôi Tôi Ngay!",
+        sectionTitleDonors: "🎉 Những người tốt bụng",
+        donateButtonText: "Nuôi Tôi",
+        emptyDonationTitle: "Chưa có ai nuôi tôi...",
+        emptyDonationQuote: '"Một đồng cũng là tình thương, hai đồng cũng là yêu mến" 💝',
+    };
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // ⚠️ KHÔNG CẦN SỬA CODE BÊN DƯỚI
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    document.title = CONFIG.pageTitle;
+    let selectedAmount = CONFIG.donationOptions.find(opt => opt.isDefault)?.amount || CONFIG.donationOptions[0].amount;
+    let isProcessing = false;
+
+    // Tạo PayOS payment link qua API
+    async function createPayOSPayment(amount) {
+        const option = CONFIG.donationOptions.find(opt => opt.amount === amount);
+        const description = option ? option.description : "Donate";
+        
+        const response = await fetch('/api/payment/donate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ amount, description })
+        });
+        return await response.json();
+    }
+
+    function renderFloatingEmojis() {
+        const container = document.getElementById('floatingEmojisContainer');
+        container.innerHTML = CONFIG.floatingEmojis.map((emoji, index) => {
+            const left = 10 + (index * 10);
+            const delay = index * 2;
+            return `<div class="floating-emoji" style="left: ${left}%; animation-delay: ${delay}s;">${emoji}</div>`;
+        }).join('');
+    }
+
+    function renderMarquee() {
+        const marquee = document.getElementById('marqueeContent');
+        const items = [...CONFIG.marqueeItems, ...CONFIG.marqueeItems, ...CONFIG.marqueeItems, ...CONFIG.marqueeItems];
+        marquee.innerHTML = items.map(item => `<span class="marquee-item">${item}</span>`).join('');
+    }
+
+    function renderProfile() {
+        // Nếu avatar là URL (http hoặc /) thì hiển thị ảnh, ngược lại hiển thị emoji/text
+        const isImageUrl = CONFIG.avatar.startsWith('http') || CONFIG.avatar.startsWith('/');
+        document.getElementById('avatarContent').innerHTML = isImageUrl
+            ? `<img src="${CONFIG.avatar}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
+            : CONFIG.avatar;
+        document.getElementById('statusBadge').textContent = CONFIG.statusBadge;
+        document.getElementById('storyTitle').innerHTML = CONFIG.storyTitle;
+        document.getElementById('storyContent').innerHTML = CONFIG.storyContent;
+    }
+
+    function renderDonationOptions() {
+        const grid = document.getElementById('donationGrid');
+        grid.innerHTML = CONFIG.donationOptions.map(option => `
+            <div class="donation-card ${option.isDefault ? 'selected' : ''}" data-amount="${option.amount}">
+                <div class="donation-emoji">${option.emoji}</div>
+                <div class="donation-amount">${formatCurrency(option.amount)}</div>
+                <div class="donation-desc">${option.description}</div>
+            </div>
+        `).join('');
+        
+        document.querySelectorAll('.donation-card').forEach(card => {
+            card.addEventListener('click', () => {
+                if (isProcessing) return;
+                document.querySelectorAll('.donation-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedAmount = parseInt(card.dataset.amount);
+                updateButtonText();
+            });
+        });
+    }
+
+    function renderFooter() {
+        const authorLink = CONFIG.authorLink 
+            ? `<a href="${CONFIG.authorLink}" target="_blank">${CONFIG.authorName}</a>`
+            : `<a>${CONFIG.authorName}</a>`;
+        document.getElementById('footerAuthor').innerHTML = `Made with 💔 by ${authorLink}`;
+        document.getElementById('footerText').textContent = CONFIG.footerText;
+        document.getElementById('disclaimer').innerHTML = CONFIG.disclaimer;
+    }
+
+    function renderSectionTitles() {
+        document.getElementById('donateSectionTitle').innerHTML = CONFIG.sectionTitleDonate;
+        document.getElementById('donorsSectionTitle').innerHTML = CONFIG.sectionTitleDonors;
+    }
+
+    const donateBtn = document.getElementById('donateBtn');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    const donationList = document.getElementById('donationList');
+
+    function timeAgo(dateTimeString) {
+        const now = new Date();
+        const past = new Date(dateTimeString);
+        
+        // Debug: log để kiểm tra
+        console.log('Now:', now.toISOString(), 'Past:', past.toISOString());
+        
+        const diffMs = now - past;
+        const diffSec = Math.floor(diffMs / 1000);
+        const diffMin = Math.floor(diffSec / 60);
+        const diffHour = Math.floor(diffMin / 60);
+        const diffDay = Math.floor(diffHour / 24);
+        
+        if (diffDay > 0) return `${diffDay} ngày trước`;
+        if (diffHour > 0) return `${diffHour} giờ trước`;
+        if (diffMin > 0) return `${diffMin} phút trước`;
+        if (diffSec > 0) return `${diffSec} giây trước`;
+        return 'Vừa xong';
+    }
+
+    function renderDonationList() {
+        if (CONFIG.recentDonations.length === 0) {
+            donationList.innerHTML = `
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 4rem; margin-bottom: 20px; animation: bounce 2s infinite;">😢</div>
+                    <h3 style="font-size: 1.5rem; color: var(--dark); margin-bottom: 15px;">${CONFIG.emptyDonationTitle}</h3>
+                    <p style="font-style: italic; color: #b2bec3; font-size: 0.9rem;">${CONFIG.emptyDonationQuote}</p>
+                </div>
+            `;
+            return;
+        }
+        donationList.innerHTML = CONFIG.recentDonations.map(donation => `
+            <div class="donation-item">
+                <div class="donor-avatar">${donation.avatar}</div>
+                <div class="donor-info">
+                    <div class="donor-name">${donation.name}</div>
+                    <div class="donor-message">"${donation.message}"</div>
+                </div>
+                <div>
+                    <div class="donor-amount">${formatCurrency(donation.amount)}</div>
+                    <div class="donor-time">${timeAgo(donation.time)}</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function updateButtonText() {
+        donateBtn.innerHTML = `${CONFIG.donateButtonText} ${formatCurrency(selectedAmount)}!`;
+    }
+
+    function formatCurrency(amount) {
+        return new Intl.NumberFormat('vi-VN').format(amount) + ' VNĐ';
+    }
+
+    function showToast(message, emoji = '🎉') {
+        toastMessage.textContent = message;
+        document.querySelector('.toast-icon').textContent = emoji;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // Load donations từ API
+    async function loadDonations() {
+        try {
+            const response = await fetch('/api/donations');
+            const donations = await response.json();
+            CONFIG.recentDonations = donations;
+            renderDonationList();
+        } catch (error) {
+            console.error('Không thể load donations:', error);
+        }
+    }
+
+    // Kiểm tra URL params để hiện thông báo
+    function checkUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('success') === 'true') {
+            showToast('🎉 Cảm ơn bạn đã nuôi tôi! Yêu bạn nhiều! 💖', '🎉');
+            loadDonations(); // Reload danh sách
+            window.history.replaceState({}, '', '/'); // Xóa params
+        } else if (params.get('success') === 'false') {
+            showToast('Thanh toán chưa hoàn tất, thử lại nhé!', '😢');
+            window.history.replaceState({}, '', '/');
+        } else if (params.get('cancelled') === 'true') {
+            showToast('Đã hủy thanh toán', '😅');
+            window.history.replaceState({}, '', '/');
+        }
+    }
+
+    async function init() {
+        renderFloatingEmojis();
+        renderMarquee();
+        renderProfile();
+        renderDonationOptions();
+        renderFooter();
+        renderSectionTitles();
+        updateButtonText();
+        
+        await loadDonations(); // Load từ API
+        checkUrlParams();
+        
+        // Auto-refresh danh sách donations mỗi 10 giây
+        setInterval(async () => {
+            await loadDonations();
+        }, 10000);
+    }
+
+    init();
+
+    // Donate button - Gọi API PayOS
+    donateBtn.addEventListener('click', async () => {
+        if (isProcessing) return;
+        
+        isProcessing = true;
+        donateBtn.disabled = true;
+        donateBtn.innerHTML = `<span class="spinner"></span> Đang tạo thanh toán...`;
+        
+        try {
+            const result = await createPayOSPayment(selectedAmount);
+            
+            if (result.success && result.checkoutUrl) {
+                showToast('Đang chuyển đến trang thanh toán... 💳', '🚀');
+                window.location.href = result.checkoutUrl;
+            } else {
+                showToast('Có lỗi xảy ra: ' + (result.error || 'Không rõ'), '❌');
+                donateBtn.disabled = false;
+                updateButtonText();
+            }
+        } catch (error) {
+            showToast('Lỗi kết nối, vui lòng thử lại!', '❌');
+            donateBtn.disabled = false;
+            updateButtonText();
+        }
+        
+        isProcessing = false;
+    });
+
+    // Easter egg: Konami code
+    let konamiCode = [];
+    const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+    document.addEventListener('keydown', (e) => {
+        konamiCode.push(e.key);
+        konamiCode = konamiCode.slice(-10);
+        if (konamiCode.join(',') === konamiSequence.join(',')) {
+            document.body.style.animation = 'rainbow 1s infinite';
+            showToast('🌈 RAINBOW MODE ACTIVATED! 🌈', '🎮');
+            const style = document.createElement('style');
+            style.textContent = `@keyframes rainbow { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }`;
+            document.head.appendChild(style);
+        }
+    });
+</script>

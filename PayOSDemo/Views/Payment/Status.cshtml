@@ -1,0 +1,21 @@
+﻿@model dynamic
+@{
+    ViewData["Title"] = "Trạng thái đơn hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string status = (Model?.status as string) ?? "UNKNOWN";
+    string orderCode = (Model?.orderCode?.ToString()) ?? "";
+    string statusClass = status.Equals("SUCCESS", StringComparison.OrdinalIgnoreCase) || status.Equals("PAID", StringComparison.OrdinalIgnoreCase)
+        ? "status-ok"
+        : status.Equals("FAILED", StringComparison.OrdinalIgnoreCase)
+            ? "status-fail"
+            : "status-pending";
+}
+
+<h2>Trạng thái đơn hàng</h2>
+
+<p><b>Mã đơn hàng:</b> @orderCode</p>
+<p class="@statusClass"><b>@status</b></p>
+
+<div class="mt-3">
+    <a class="btn" asp-controller="Payment" asp-action="Create">Tạo thanh toán mới</a>
+</div>

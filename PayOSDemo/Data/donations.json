@@ -1,0 +1,26 @@
+[
+  {
+    "OrderCode": 1765766115462,
+    "Amount": 35000,
+    "Description": "1 t\u00F4 ph\u1EDF",
+    "Status": "SUCCESS",
+    "CreatedAt": "2025-12-15T09:35:16.3950448+07:00",
+    "PaidAt": "2025-12-15T09:35:16.3950448+07:00"
+  },
+  {
+    "OrderCode": 1765766315074,
+    "Amount": 10000,
+    "Description": "1 ly tr\u00E0 \u0111\u00E1",
+    "Status": "SUCCESS",
+    "CreatedAt": "2025-12-15T09:38:36.1950949+07:00",
+    "PaidAt": "2025-12-15T09:39:06.7858879+07:00"
+  },
+  {
+    "OrderCode": 1765770497251,
+    "Amount": 50000,
+    "Description": "C\u00E0 ph\u00EA",
+    "Status": "PENDING",
+    "CreatedAt": "2025-12-15T10:48:19.1821251+07:00",
+    "PaidAt": null
+  }
+]

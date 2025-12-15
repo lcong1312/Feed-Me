@@ -1,0 +1,13 @@
+C:\Users\Le Cong\Desktop\PayOSDemo\PayOSDemo\obj\Release\net6.0\PubTmp\Out\PayOSDemo.exe
+C:\Users\Le Cong\Desktop\PayOSDemo\PayOSDemo\obj\Release\net6.0\PubTmp\Out\web.config
+C:\Users\Le Cong\Desktop\PayOSDemo\PayOSDemo\obj\Release\net6.0\PubTmp\Out\appsettings.Development.json
+C:\Users\Le Cong\Desktop\PayOSDemo\PayOSDemo\obj\Release\net6.0\PubTmp\Out\appsettings.json
+C:\Users\Le Cong\Desktop\PayOSDemo\PayOSDemo\obj\Release\net6.0\PubTmp\Out\appsettings.Production.json
+C:\Users\Le Cong\Desktop\PayOSDemo\PayOSDemo\obj\Release\net6.0\PubTmp\Out\App_Data\donations.json
+C:\Users\Le Cong\Desktop\PayOSDemo\PayOSDemo\obj\Release\net6.0\PubTmp\Out\Data\donations.json
+C:\Users\Le Cong\Desktop\PayOSDemo\PayOSDemo\obj\Release\net6.0\PubTmp\Out\PayOSDemo.dll
+C:\Users\Le Cong\Desktop\PayOSDemo\PayOSDemo\obj\Release\net6.0\PubTmp\Out\PayOSDemo.deps.json
+C:\Users\Le Cong\Desktop\PayOSDemo\PayOSDemo\obj\Release\net6.0\PubTmp\Out\PayOSDemo.runtimeconfig.json
+C:\Users\Le Cong\Desktop\PayOSDemo\PayOSDemo\obj\Release\net6.0\PubTmp\Out\PayOSDemo.pdb
+C:\Users\Le Cong\Desktop\PayOSDemo\PayOSDemo\obj\Release\net6.0\PubTmp\Out\Newtonsoft.Json.dll
+C:\Users\Le Cong\Desktop\PayOSDemo\PayOSDemo\obj\Release\net6.0\PubTmp\Out\payos-lib-backend-dotnet.dll

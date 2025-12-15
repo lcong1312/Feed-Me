@@ -1,0 +1,30 @@
+﻿@model dynamic
+@{
+    ViewData["Title"] = "Kết quả thanh toán";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string status = (Model?.status as string) ?? "UNKNOWN";
+    string orderCode = (Model?.orderCode?.ToString()) ?? "";
+    string statusClass = status.Equals("SUCCESS", StringComparison.OrdinalIgnoreCase) || status.Equals("PAID", StringComparison.OrdinalIgnoreCase)
+        ? "status-ok"
+        : status.Equals("FAILED", StringComparison.OrdinalIgnoreCase)
+            ? "status-fail"
+            : "status-pending";
+    string statusText = status.Equals("SUCCESS", StringComparison.OrdinalIgnoreCase) || status.Equals("PAID", StringComparison.OrdinalIgnoreCase)
+        ? "THANH TOÁN THÀNH CÔNG"
+        : status.Equals("FAILED", StringComparison.OrdinalIgnoreCase)
+            ? "THANH TOÁN THẤT BẠI"
+            : "ĐANG XỬ LÝ / CHƯA XÁC NHẬN";
+}
+
+<h2>Kết quả thanh toán</h2>
+
+<p><b>Mã đơn hàng:</b> @orderCode</p>
+<p class="@statusClass"><b>@statusText</b></p>
+
+<div class="mt-3">
+    <a class="btn" asp-controller="Payment" asp-action="Create">Tạo thanh toán khác</a>
+    @if(!string.IsNullOrEmpty(orderCode))
+    {
+        <a class="btn secondary" asp-controller="PayOS" asp-action="Status" asp-route-orderCode="@orderCode">Xem trạng thái JSON</a>
+    }
+</div>
